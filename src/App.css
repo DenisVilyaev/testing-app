@@ -1,0 +1,9 @@
+.nav-link {
+    color: #09090B; 
+}
+
+.nav-link-active {
+   color: #0E73F6;
+   background-color: #E8F5FF;
+   border-radius: 10px;
+}
