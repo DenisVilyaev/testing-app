@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router"
-import Login from "./pages/Login"
+import LoginPage from "./pages/LoginPage"
 import StudentLayout from "./components/StudentLayout"
 import PageTitle from "./components/PageTitle"
 import { ProfilePage, StatsPage, TestsPage } from "./pages/StudentPages"
@@ -41,8 +41,8 @@ function App() {
       {/* <PageTitle>Система тестирований</PageTitle> */}
       <BrowserRouter>
         <Routes>
-          <Route index element={<Login />} />
-          <Route path="login" element={<Login />} />
+          <Route index element={<LoginPage />} />
+          <Route path="login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
 
           <Route path="student" element={<StudentLayout />}>
