@@ -1,6 +1,6 @@
 import styled from "@emotion/styled"
 import { HomeIcon } from "../icons/icons"
-import { NavLink } from "react-router"
+import { Link } from "react-router"
 
 const Container = styled.div`
     display: flex;
@@ -45,9 +45,9 @@ export default function NotFoundPage() {
         <Container>
             <Error>404</Error>
             <Desc>Страница не найдена</Desc>
-            <NavLink to="/">
+            <Link to="/">
                 <HomeBtn><HomeIcon />На главную</HomeBtn>
-            </NavLink>
+            </Link>
         </Container>
 
     )
