@@ -18,7 +18,9 @@ function App() {
 
   function getSavedRole() {
     const savedRole = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)
-    return savedRole ? JSON.parse(savedRole) : null
+    return savedRole ? savedRole as roleType : null
+    // спорный as roleType
+    
   }
 
   function login(newRole: roleType, remember: boolean) {
@@ -41,8 +43,8 @@ function App() {
       {/* <PageTitle>Система тестирований</PageTitle> */}
       <BrowserRouter>
         <Routes>
-          <Route index element={<LoginPage />} />
-          <Route path="login" element={<LoginPage />} />
+          <Route index element={<LoginPage role={role} login={login} />} />
+          <Route path="login" element={<LoginPage role={role} login={login}/>} />
           <Route path="*" element={<NotFoundPage />} />
 
           <Route path="student" element={<StudentLayout />}>
