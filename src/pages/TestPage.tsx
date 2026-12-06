@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router"
+import { Link, useNavigate, useParams } from "react-router"
 import { ReturnIcon } from "../icons/icons"
 import styled from "@emotion/styled"
 
@@ -21,12 +21,18 @@ const PageTitle = styled.h2`
 
 export default function TestPage() {
     const params = useParams()
+    const navigate = useNavigate()
+
+    function handleFinishTest() {
+        navigate('result', { replace: true})
+    }
 
     return (
         <section>
             <PageTitle>
                 <StyledLink to="../tests"><ReturnIcon /></StyledLink>
                 Тестирование №{params.testId}
+                <button onClick={handleFinishTest}>завершить</button>
             </PageTitle>
         </section>
 

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { roleType } from "../types";
+import { Navigate, useNavigate } from "react-router";
 
 interface LoginPageProps {
   role: roleType | null,
@@ -7,12 +8,15 @@ interface LoginPageProps {
 }
 
 export default function LoginPage({ role, login }: LoginPageProps) {
+  const navigate = useNavigate()
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
 
-
+  if (role) {
+    return <Navigate to={`/${role}/tests`} replace/>
+  }
 
   function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -23,9 +27,10 @@ export default function LoginPage({ role, login }: LoginPageProps) {
       setError("неверный логин или пароль")
       return
     }
-console.log(nextRole, error)
-    setError('');
+
     login(nextRole, remember)
+
+    navigate(`/${nextRole}/tests`, {replace: true})
 
     setUsername('')
     setPassword('')

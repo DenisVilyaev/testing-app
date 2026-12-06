@@ -1,4 +1,4 @@
-import { Outlet } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 import styled from "@emotion/styled";
 
 const Shell = styled.div`
@@ -37,12 +37,24 @@ const Main = styled.main`
   padding: 26px 36px;
 `;
 
-export default function AdminLayout() {
+interface AdminLayoutProps {
+  logout: () => void
+}
+
+export default function AdminLayout({ logout }: AdminLayoutProps) {
+  const navigate = useNavigate()
+
+  function handleLogout() {
+    logout()
+    navigate('/login', {replace: true})
+  }
+
   return (
     <Shell>
         <Sidebar>
             <Title>Панель администратора</Title>
             <p>скоро будет навигация</p>
+            <button onClick={handleLogout}>Выход</button>
         </Sidebar>
         <Main>
             <Outlet />
