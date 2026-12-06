@@ -28,8 +28,6 @@ function App() {
   }
 
   function login(newRole: roleType, remember: boolean) {
-    localStorage.removeItem(STORAGE_KEY)
-    sessionStorage.removeItem(STORAGE_KEY)
     const storage = remember ? localStorage : sessionStorage
     storage.setItem(STORAGE_KEY, newRole)
     setRole(newRole)
