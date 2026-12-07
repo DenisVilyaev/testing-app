@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from "react-router"
 import styled from "@emotion/styled";
 import { Icon, LogoIcon } from "../icons/icons.tsx"
+import { useAuth } from "../context/AuthContext.tsx";
 
 const Container = styled.div`
   min-height: 100vh;
@@ -65,11 +66,9 @@ const Main = styled.main`
   padding: 26px 36px;
 `;
 
-interface StudentLayoutProps {
-  logout: () => void
-}
-export default function StudentLayout({ logout }: StudentLayoutProps) {
+export default function StudentLayout() {
   const navigate = useNavigate()
+  const { logout } = useAuth()
 
   function handleLogout() {
     logout()
@@ -107,7 +106,7 @@ export default function StudentLayout({ logout }: StudentLayoutProps) {
         </RoutesContainer>
 
         <button onClick={handleLogout}>Выйти</button>
-        
+
       </Sidebar>
       <Main>
         <Outlet />

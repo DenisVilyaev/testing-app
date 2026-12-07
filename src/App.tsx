@@ -7,39 +7,12 @@ import AdminLayout from "./components/AdminLayout"
 import { AdminTests, AdminUsers } from "./pages/AdminPages"
 import NotFoundPage from "./pages/NotFoundPage"
 import TestPage from "./pages/TestPage"
-import { useState } from "react"
-import type { roleType } from "./types"
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import ResultPage from "./pages/ResultPage"
 
 
 function App() {
   const isChecking = false
-
-  const [role, setRole] = useState<roleType | null>(getSavedRole)
-
-  const STORAGE_KEY = 'testing-system-role'
-
-  function getSavedRole() {
-    const savedRole = localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)
-    return savedRole ? savedRole as roleType : null
-    // спорный as roleType
-
-  }
-
-  function login(newRole: roleType, remember: boolean) {
-    const storage = remember ? localStorage : sessionStorage
-    storage.setItem(STORAGE_KEY, newRole)
-    setRole(newRole)
-  }
-
-  function logout() {
-    localStorage.removeItem(STORAGE_KEY)
-    sessionStorage.removeItem(STORAGE_KEY)
-    setRole(null)
-  }
-
-
   return (
     <>
       {/* <PageTitle>Система тестирований</PageTitle> */}
@@ -47,9 +20,9 @@ function App() {
         <Routes>
           <Route
             element={
-              <ProtectedRoute isChecking={isChecking} role={role} allowedRole='student' />
+              <ProtectedRoute isChecking={isChecking} allowedRole='student' />
             }>
-            <Route path="student" element={<StudentLayout logout={logout}/>}>
+            <Route path="student" element={<StudentLayout/>}>
               <Route path="tests" element={<TestsPage />} />
               <Route path="tests/:testId" element={<TestPage />} />
               <Route path="stats" element={<StatsPage />} />
@@ -60,16 +33,16 @@ function App() {
 
           <Route
             element={
-              <ProtectedRoute isChecking={isChecking} role={role} allowedRole='admin' />
+              <ProtectedRoute isChecking={isChecking} allowedRole='admin' />
             }>
-            <Route path="admin" element={<AdminLayout logout={logout}/>}>
+            <Route path="admin" element={<AdminLayout/>}>
               <Route path="tests" element={<AdminTests />} />
               <Route path="users" element={<AdminUsers />} />
             </Route>
           </Route>
 
-          <Route index element={<LoginPage role={role} login={login} />} />
-          <Route path="login" element={<LoginPage role={role} login={login} />} />
+          <Route index element={<LoginPage />} />
+          <Route path="login" element={<LoginPage />} />
           <Route path="*" element={<NotFoundPage />} />
 
 

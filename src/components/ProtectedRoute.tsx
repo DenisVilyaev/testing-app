@@ -1,13 +1,15 @@
 import { Navigate, Outlet, } from "react-router";
 import type { roleType } from "../types";
+import { useAuth } from "../context/AuthContext";
 
 type ProtectedRouteProps = {
     isChecking: boolean,
-    role: roleType | null,
     allowedRole: roleType,
 }
 
-export function ProtectedRoute({isChecking, role, allowedRole}: ProtectedRouteProps) {
+export function ProtectedRoute({isChecking, allowedRole}: ProtectedRouteProps) {
+    const { role } = useAuth()
+    
     if (isChecking) {
         return <h2>проверка пользователя</h2>
     }

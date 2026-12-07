@@ -1,18 +1,15 @@
 import { useState } from "react";
 import type { roleType } from "../types";
 import { Navigate, useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
 
-interface LoginPageProps {
-  role: roleType | null,
-  login: (newRole: roleType, remember: boolean) => void,
-}
-
-export default function LoginPage({ role, login }: LoginPageProps) {
+export default function LoginPage() {
   const navigate = useNavigate()
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [remember, setRemember] = useState(true);
   const [error, setError] = useState('');
+  const { role, login } = useAuth()
 
   if (role) {
     return <Navigate to={`/${role}/tests`} replace/>

@@ -1,5 +1,6 @@
 import { Outlet, useNavigate } from "react-router";
 import styled from "@emotion/styled";
+import { useAuth } from "../context/AuthContext";
 
 const Shell = styled.div`
   min-height: 100vh;
@@ -37,12 +38,9 @@ const Main = styled.main`
   padding: 26px 36px;
 `;
 
-interface AdminLayoutProps {
-  logout: () => void
-}
-
-export default function AdminLayout({ logout }: AdminLayoutProps) {
+export default function AdminLayout() {
   const navigate = useNavigate()
+  const { logout } = useAuth()
 
   function handleLogout() {
     logout()
