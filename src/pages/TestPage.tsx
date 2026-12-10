@@ -1,6 +1,7 @@
 import { Link, useNavigate, useParams } from "react-router"
 import { ReturnIcon } from "../icons/icons"
 import styled from "@emotion/styled"
+import type { testType } from "../types/tests"
 
 const StyledLink = styled(Link)`
     display: inline-flex;

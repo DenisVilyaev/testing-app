@@ -2,13 +2,14 @@ import { BrowserRouter, Route, Routes } from "react-router"
 import LoginPage from "./pages/LoginPage"
 import StudentLayout from "./components/StudentLayout"
 import PageTitle from "./components/PageTitle"
-import { ProfilePage, StatsPage, TestsPage } from "./pages/StudentPages"
+import { ProfilePage, StatsPage } from "./pages/StudentPages"
 import AdminLayout from "./components/AdminLayout"
 import { AdminTests, AdminUsers } from "./pages/AdminPages"
 import NotFoundPage from "./pages/NotFoundPage"
 import TestPage from "./pages/TestPage"
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import ResultPage from "./pages/ResultPage"
+import { TestsPage } from "./pages/StudentPages/TestsPage"
 
 
 function App() {
