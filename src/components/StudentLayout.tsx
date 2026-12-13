@@ -3,7 +3,6 @@ import styled from "@emotion/styled";
 import { Icon, LogoIcon } from "../icons/icons.tsx"
 import { useAuth } from "../context/AuthContext.tsx";
 import { useTheme } from "../context/ThemeContext.tsx";
-import type { ThemeType } from "../types/contexts.ts";
 
 const Container = styled.div`
   min-height: 100vh;

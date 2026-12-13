@@ -2,7 +2,6 @@ import styled from "@emotion/styled";
 import type { testType } from "../types/tests";
 import { Link } from "react-router";
 import { CheckIcon, RetryIcon } from "../icons/icons";
-import { useTheme } from "../context/ThemeContext";
 
 const Card = styled.article`
   position: relative;
@@ -140,9 +139,6 @@ const Completed = styled.span`
 export default function TestCard({ test }: { test: testType }) {
 
     const date = new Date(test.deadline).toLocaleDateString('ru-RU');
-
-    const { theme } = useTheme()
-
 
     return (
         <Card>
