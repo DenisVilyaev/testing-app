@@ -2,6 +2,7 @@ import styled from "@emotion/styled";
 import type { testType } from "../types/tests";
 import { Link } from "react-router";
 import { CheckIcon, RetryIcon } from "../icons/icons";
+import { useTheme } from "../context/ThemeContext";
 
 const Card = styled.article`
   position: relative;
@@ -9,9 +10,9 @@ const Card = styled.article`
   flex-direction: column;
   min-height: 286px;
   padding: 32px 22px 15px;
-  border: 1px solid #dce1e5;
+  border: 1px solid var(--surfaceBorder);
   border-radius: 13px;
-  background: white;
+  background: var(--surface);
 `;
 
 const Title = styled.h2`
@@ -19,6 +20,7 @@ const Title = styled.h2`
   padding-right: 90px;
   font-size: 24px;
   letter-spacing: -0.6px;
+  color: var(--text);
 `;
 const Description = styled.p`
   max-width: 530px;
@@ -26,6 +28,7 @@ const Description = styled.p`
   padding-right: 45px;
   font-size: 13px;
   line-height: 1.8;
+  color: var(--text);
 `;
 
 const Row = styled.div`
@@ -40,9 +43,9 @@ const Tag = styled.span`
   align-items: center;
   gap: 6px;
   padding: 5px 11px;
-  border: 1px solid #b8d5ff;
+  border: 1px solid var(--tagBorder);
   border-radius: 11px;
-  color: #1677ff;
+  color: var(--activeText);
   font-size: 13px;
 `;
 
@@ -136,9 +139,9 @@ const Completed = styled.span`
 
 export default function TestCard({ test }: { test: testType }) {
 
-    const date = new Date(
-        test.deadline + 'T00:00:00',
-    ).toLocaleDateString('ru-RU');
+    const date = new Date(test.deadline).toLocaleDateString('ru-RU');
+
+    const { theme } = useTheme()
 
 
     return (
@@ -183,11 +186,7 @@ export default function TestCard({ test }: { test: testType }) {
                         ) : 'Пройти'}</Action>
                 )}
             </Footer>
-
-
-            {/* <Link to={`${test.id}`}>Перейти</Link> */}
         </Card>
-
     )
 }
 

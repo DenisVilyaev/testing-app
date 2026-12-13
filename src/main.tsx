@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
 import { css, Global } from '@emotion/react'
 import { AuthProvider } from './context/AuthContext.tsx'
+import ThemeProvider from './context/ThemeContext.tsx'
+import { ThemeWrapper } from './components/ThemeWrapper.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -35,9 +37,14 @@ createRoot(document.getElementById('root')!).render(
         }
       `}
     />
-    <AuthProvider>
-      <App />
-    </AuthProvider>
-    
+    <ThemeProvider>
+      <AuthProvider>
+        <ThemeWrapper>
+          <App />
+        </ThemeWrapper>
+      </AuthProvider>
+    </ThemeProvider>
+
+
   </StrictMode>,
 )

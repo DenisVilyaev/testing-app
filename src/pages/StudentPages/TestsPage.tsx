@@ -6,7 +6,6 @@ import styled from "@emotion/styled";
 const Heading = styled.h1`
   margin: 0;
   padding: 0 0 28px;
-  border-bottom: 1px solid #e6e8eb;
   color: #1672f7;
   font-size: 40px;
 `;
