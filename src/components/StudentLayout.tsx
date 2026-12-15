@@ -48,15 +48,15 @@ const StyledNavLink = styled(NavLink)`
   transition: 0.05s;
 
   &.active {
-    background: var(--textBg);
-    color: var(--activeText);
+    background: var(--softBg);
+    color: var(--accentText);
   }
   &:focus-visible {
     outline: 2px solid #1672f7;
   }
 
   &:hover {
-    color: var(--activeText);
+    color: var(--accentText);
   }
 `;
 

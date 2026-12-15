@@ -1,12 +1,11 @@
 import { BrowserRouter, Route, Routes } from "react-router"
 import LoginPage from "./pages/LoginPage"
 import StudentLayout from "./components/StudentLayout"
-import PageTitle from "./components/PageTitle"
 import { ProfilePage, StatsPage } from "./pages/StudentPages"
 import AdminLayout from "./components/AdminLayout"
 import { AdminTests, AdminUsers } from "./pages/AdminPages"
 import NotFoundPage from "./pages/NotFoundPage"
-import TestPage from "./pages/TestPage"
+import TestRunPage from "./pages/TestRunPage"
 import { ProtectedRoute } from "./components/ProtectedRoute"
 import ResultPage from "./pages/ResultPage"
 import { TestsPage } from "./pages/StudentPages/TestsPage"
@@ -16,7 +15,6 @@ function App() {
   const isChecking = false
   return (
     <>
-      {/* <PageTitle>Система тестирований</PageTitle> */}
       <BrowserRouter>
         <Routes>
           <Route
@@ -25,7 +23,7 @@ function App() {
             }>
             <Route path="student" element={<StudentLayout/>}>
               <Route path="tests" element={<TestsPage />} />
-              <Route path="tests/:testId" element={<TestPage />} />
+              <Route path="tests/:testId" element={<TestRunPage />} />
               <Route path="stats" element={<StatsPage />} />
               <Route path="profile" element={<ProfilePage />} />
               <Route path="tests/:testId/result" element={<ResultPage />} />

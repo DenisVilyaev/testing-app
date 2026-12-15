@@ -4,7 +4,7 @@ import App from './App.tsx'
 import { css, Global } from '@emotion/react'
 import { AuthProvider } from './context/AuthContext.tsx'
 import ThemeProvider from './context/ThemeContext.tsx'
-import { ThemeWrapper } from './components/ThemeWrapper.tsx'
+import { ThemeWrapper } from './context/ThemeWrapper.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

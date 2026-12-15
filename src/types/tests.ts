@@ -18,6 +18,13 @@ export type testType = {
     tags: string[];
 }
 
+export type testRun = {
+    id: number,
+    title: string,
+    description: string,
+    questions: Question[]
+}
+
 export interface Question {
     id: string,
     points: number,

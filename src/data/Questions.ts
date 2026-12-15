@@ -1,6 +1,7 @@
-import type { Question } from "../types/tests";
+import type { Question, testRun } from "../types/tests";
+import { tests } from "./tests";
 
-const questionsByTest: Record<number, Question[]> = {
+export const questionsByTest: Record<number, Question[]> = {
   "1": [
     {
       id: "q1",
@@ -494,9 +495,9 @@ id: "2",
     },
   ],
 };
-// export const testRuns: TestRun[] = tests.map((test) => ({
-//   id: test.id,
-//   title: test.title,
-//   description: test.description,
-//   questions: questionsByTest[test.id],
-// }));
+export const testRuns: testRun[] = tests.map((test) => ({
+  id: test.id,
+  title: test.title,
+  description: test.description,
+  questions: questionsByTest[test.id],
+}));

@@ -9,7 +9,7 @@ const Card = styled.article`
   flex-direction: column;
   min-height: 286px;
   padding: 32px 22px 15px;
-  border: 1px solid var(--surfaceBorder);
+  border: 1px solid var(--border);
   border-radius: 13px;
   background: var(--surface);
 `;
@@ -44,7 +44,7 @@ const Tag = styled.span`
   padding: 5px 11px;
   border: 1px solid var(--tagBorder);
   border-radius: 11px;
-  color: var(--activeText);
+  color: var(--accentText);
   font-size: 13px;
 `;
 
@@ -66,8 +66,8 @@ const Duration = styled.span`
   align-items: center;
   padding: 7px 12px;
   border-radius: 11px;
-  background: #f3f8ff;
-  color: #1677ff;
+  background: var(--softBg);
+  color: var(--accentText);
   font-size: 13px;
 `;
 
@@ -79,13 +79,13 @@ const Ribbon = styled.div`
   height: 106px;
   padding-top: 20px;
   text-align: center;
-  background: #e7f4ff;
-  color: #1677ff;
+  background: var(--softBg);
+  color: var(--accentText);
   font-size: 29px;
   font-weight: bold;
   clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 66%, 0 85%);
   span {
-    color: #a3cfff;
+    color: var(--ribbonSpan);
   }
 `;
 
@@ -115,9 +115,9 @@ const Action = styled(Link)`
   font-size: 14px;
   font-weight: bold;
   &.retry {
-    border: 1px solid #dce1e5;
-    background: white;
-    color: #222;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
     font-weight: normal;
   }
 `;
